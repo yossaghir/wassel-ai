@@ -210,7 +210,8 @@ export function WasselProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("offline", onOffline);
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+      const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+      navigator.serviceWorker.register(`${basePath}/sw.js`).catch(() => undefined);
     }
 
     return () => {

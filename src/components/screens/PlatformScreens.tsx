@@ -585,7 +585,11 @@ export function AdminCenterScreen() {
       <EmeraldCard className="space-y-1.5">
         <h2 className="text-sm font-bold">Billing & Feature Flags</h2>
         <p className="text-xs text-[var(--text-secondary)]">
-          • Idempotent Webhook Endpoint: <code>/api/billing/webhook</code> (active)
+          • Idempotent Webhook Endpoint: <code>/api/billing/webhook</code> (
+          {process.env.NEXT_PUBLIC_STATIC_HOST === "true"
+            ? "requires server runtime; disabled on static GitHub Pages"
+            : "active"}
+          )
         </p>
         <p className="text-xs text-[var(--text-secondary)]">
           • Deterministic Local AI Routing: Enabled (reduces per-user LLM cost)

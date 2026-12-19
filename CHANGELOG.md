@@ -10,4 +10,5 @@
 - Implemented accessible 10-step onboarding, optional Demo Mode (Nour / Tangier / French / MAD / Sara / Lina / Simba), and 3 interface modes (Simple, Intelligent, Expert).
 - Implemented core modules: Context-aware Home Dashboard, Smart Action Center, Tasks, Reminders, Calendar (conflict + Friday prayer rules), Personal Finance, Family & Pet profiles, Health/Medications, Garage, Travel, Weather, Reading, Sport, News, Documents, Privacy Center, Subscription (\$2/mo), and Admin Center.
 - Implemented Personal AI Agent with allowlisted Zod tool registry, 3 autonomy levels, approval queue, Smart Context Engine, Smart Trust Engine, and Country Packs.
-- Added `output: "standalone"`, `Dockerfile`, `.dockerignore`, and `DEPLOYMENT_AI_STUDIO.md` for Google AI Studio / Cloud Run hosting.
+- Added `Dockerfile`, `.dockerignore`, and `DEPLOYMENT_AI_STUDIO.md` for Google AI Studio / Cloud Run hosting.
+- Added static export pipeline (`npm run build:pages`, `scripts/build-pages.mjs`, `.github/workflows/deploy-pages.yml`, `public/.nojekyll`, and `DEPLOYMENT_GITHUB_PAGES.md`) for GitHub Pages hosting.

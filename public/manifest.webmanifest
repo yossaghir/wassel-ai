@@ -1,0 +1,19 @@
+{
+  "name": "WASSEL AI — Personal Life OS",
+  "short_name": "WASSEL AI",
+  "description": "ONE ASSISTANT. YOUR ENTIRE LIFE. Mobile-first personal assistant, organizer, finance, health, and life OS.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090F14",
+  "theme_color": "#090F14",
+  "categories": ["productivity", "lifestyle", "finance", "utilities"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

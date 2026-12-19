@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Shield, Sparkles, UserPlus, Play, UserCheck } from "lucide-react";
+import { ShieldCheck, UserPlus, Play, UserCheck, Lock, WifiOff, Globe } from "lucide-react";
 import { useWassel } from "@/components/providers/WasselProvider";
 import { EmeraldCard, PrimaryButton } from "@/components/ui/EmeraldPrimitives";
 
@@ -29,40 +29,55 @@ export function WelcomeScreen() {
     <main className="mx-auto flex min-h-dvh w-full max-w-[460px] flex-col justify-between px-5 py-8 safe-top safe-bottom">
       <div className="space-y-6">
         <header className="flex flex-col items-center text-center pt-4">
-          <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#48E5B4]/40 bg-[#103C32] shadow-lg">
-            <Sparkles className="h-10 w-10 text-[#48E5B4]" aria-hidden="true" />
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#48E5B4]/40 bg-[#103C32] shadow-md">
+            <span className="text-3xl font-black tracking-tight text-[#48E5B4]">W</span>
           </div>
-          <h1 className="mt-5 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-[var(--text-primary)]">
             WASSEL AI
           </h1>
-          <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#48E5B4]">
+          <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#48E5B4]">
             ONE ASSISTANT. YOUR ENTIRE LIFE.
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
-            Observe. Understand. Organize. Anticipate. Protect. Act. Learn. — A trusted,
-            offline-capable personal life OS where you stay in control.
+            Organize your schedule, family, pets, health reminders, and monthly budget in one
+            private personal app.
           </p>
         </header>
 
-        <EmeraldCard className="space-y-3">
-          <div className="flex items-start gap-3">
-            <Shield className="mt-0.5 h-5 w-5 shrink-0 text-[#48E5B4]" aria-hidden="true" />
-            <div>
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-                Privacy-First & Accessible by Default
-              </h2>
-              <p className="mt-1 text-xs text-[var(--text-secondary)]">
-                Your data stays on your device in IndexedDB with explicit approvals, zero ads, and
-                full accessibility included in the \$2/month plan.
-              </p>
-            </div>
+        <div className="grid grid-cols-3 gap-2">
+          <EmeraldCard className="p-3 text-center">
+            <Lock className="mx-auto h-4 w-4 text-[#48E5B4]" aria-hidden="true" />
+            <p className="mt-1.5 text-xs font-semibold">Private</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">On-device</p>
+          </EmeraldCard>
+          <EmeraldCard className="p-3 text-center">
+            <WifiOff className="mx-auto h-4 w-4 text-[#48E5B4]" aria-hidden="true" />
+            <p className="mt-1.5 text-xs font-semibold">Offline</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">Always ready</p>
+          </EmeraldCard>
+          <EmeraldCard className="p-3 text-center">
+            <Globe className="mx-auto h-4 w-4 text-[#48E5B4]" aria-hidden="true" />
+            <p className="mt-1.5 text-xs font-semibold">17 Languages</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">RTL & LTR</p>
+          </EmeraldCard>
+        </div>
+
+        <EmeraldCard className="flex items-start gap-3">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#48E5B4]" aria-hidden="true" />
+          <div>
+            <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+              You Stay in Control
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+              No ads, no data resale, and full accessibility included in the \$2/month membership.
+            </p>
           </div>
         </EmeraldCard>
 
         {availableUsers.length > 0 && (
-          <section aria-label="Existing local accounts" className="space-y-2">
+          <section aria-label="Saved profiles" className="space-y-2">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-              Continue with local profile
+              Saved Profiles
             </h2>
             <div className="space-y-2">
               {availableUsers.map((u) => (
@@ -82,7 +97,7 @@ export function WelcomeScreen() {
                     </div>
                   </div>
                   {u.isDemo && (
-                    <span className="rounded-full bg-[#FBBF24]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[#FBBF24]">
+                    <span className="rounded-md bg-[#FBBF24]/15 px-2 py-0.5 text-[11px] font-bold text-[#FBBF24]">
                       DEMO
                     </span>
                   )}
@@ -94,21 +109,14 @@ export function WelcomeScreen() {
 
         {!showAuthForm ? (
           <div className="space-y-3">
-            <PrimaryButton
-              onClick={() => setShowAuthForm(true)}
-              className="w-full"
-            >
+            <PrimaryButton onClick={() => setShowAuthForm(true)} className="w-full">
               <UserPlus className="h-4 w-4" aria-hidden="true" />
-              Create Personal Space
+              Create Personal Account
             </PrimaryButton>
 
-            <PrimaryButton
-              variant="secondary"
-              onClick={startDemoMode}
-              className="w-full"
-            >
+            <PrimaryButton variant="secondary" onClick={startDemoMode} className="w-full">
               <Play className="h-4 w-4 text-[#48E5B4]" aria-hidden="true" />
-              Explore Optional Demo Account (Nour)
+              Try Demo Profile (Nour)
             </PrimaryButton>
           </div>
         ) : (
@@ -122,7 +130,7 @@ export function WelcomeScreen() {
                   htmlFor="welcome-name"
                   className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
                 >
-                  Your first name or display name
+                  Your name
                 </label>
                 <input
                   id="welcome-name"
@@ -139,7 +147,7 @@ export function WelcomeScreen() {
                   htmlFor="welcome-email"
                   className="mb-1.5 block text-xs font-medium text-[var(--text-secondary)]"
                 >
-                  Email (optional for local offline use)
+                  Email (optional for offline use)
                 </label>
                 <input
                   id="welcome-email"
@@ -159,7 +167,7 @@ export function WelcomeScreen() {
                   Back
                 </PrimaryButton>
                 <PrimaryButton type="submit" className="flex-1">
-                  Continue Setup
+                  Continue
                 </PrimaryButton>
               </div>
             </form>

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Sparkles } from "lucide-react";
 import { useWassel } from "@/components/providers/WasselProvider";
 import { WelcomeScreen } from "@/components/onboarding/WelcomeScreen";
 import { OnboardingWizard } from "@/components/onboarding/OnboardingWizard";
@@ -43,11 +42,11 @@ export function WasselApp() {
   if (!ready || showSplash) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-[460px] flex-col items-center justify-center px-6 text-center">
-        <div className="flex h-20 w-20 items-center justify-center rounded-3xl border border-[#48E5B4]/50 bg-[#103C32]">
-          <Sparkles className="h-10 w-10 text-[#48E5B4]" aria-hidden="true" />
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#48E5B4]/50 bg-[#103C32]">
+          <span className="text-3xl font-black text-[#48E5B4]">W</span>
         </div>
-        <h1 className="mt-5 text-2xl font-bold tracking-tight">WASSEL AI</h1>
-        <p className="mt-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#48E5B4]">
+        <h1 className="mt-4 text-2xl font-bold tracking-tight">WASSEL AI</h1>
+        <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#48E5B4]">
           ONE ASSISTANT. YOUR ENTIRE LIFE.
         </p>
         {ready && (

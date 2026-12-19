@@ -12,3 +12,4 @@
 - Implemented Personal AI Agent with allowlisted Zod tool registry, 3 autonomy levels, approval queue, Smart Context Engine, Smart Trust Engine, and Country Packs.
 - Added `Dockerfile`, `.dockerignore`, and `DEPLOYMENT_AI_STUDIO.md` for Google AI Studio / Cloud Run hosting.
 - Added static export pipeline (`npm run build:pages`, `scripts/build-pages.mjs`, `.github/workflows/deploy-pages.yml`, `public/.nojekyll`, and `DEPLOYMENT_GITHUB_PAGES.md`) for GitHub Pages hosting.
+- Refined modern mobile consumer UI (removed generic AI sparkles/JSON clutter), added full category grid cards & localized labels, and implemented dual-engine live microphone capture (`getUserMedia` audio meter + `SpeechRecognition` + `MediaRecorder` fallback + visible permission/error notices) wired directly to the bottom navigation mic button.

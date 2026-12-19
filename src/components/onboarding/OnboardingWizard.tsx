@@ -7,14 +7,13 @@ import {
   ChevronRight,
   Globe,
   Eye,
-  Bot,
+  Mic,
   User,
   Users,
   PawPrint,
   LayoutGrid,
   Bell,
   ShieldCheck,
-  Sparkles,
   Plus,
   Trash2,
 } from "lucide-react";
@@ -196,14 +195,14 @@ export function OnboardingWizard() {
   const stepMeta = [
     { num: 1, title: "Language & Layout", icon: Globe },
     { num: 2, title: "Accessibility", icon: Eye },
-    { num: 3, title: "Assistant Identity", icon: Bot },
+    { num: 3, title: "Assistant Identity", icon: Mic },
     { num: 4, title: "Personal Profile", icon: User },
     { num: 5, title: "Family Identity", icon: Users },
     { num: 6, title: "Pets", icon: PawPrint },
     { num: 7, title: "Module Selection", icon: LayoutGrid },
     { num: 8, title: "Notification Preferences", icon: Bell },
     { num: 9, title: "Permissions", icon: ShieldCheck },
-    { num: 10, title: "Personalized Home", icon: Sparkles },
+    { num: 10, title: "Personalized Home", icon: Check },
   ];
 
   const CurrentIcon = stepMeta[step - 1].icon;

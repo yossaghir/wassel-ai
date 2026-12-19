@@ -42,6 +42,10 @@ export interface TranslationDictionary {
   greetingAfternoon: string;
   greetingEvening: string;
   greetingNight: string;
+  phaseMorning: string;
+  phaseAfternoon: string;
+  phaseEvening: string;
+  phaseNight: string;
   actionCenter: string;
   pendingActions: string;
   completedLabel: string;
@@ -65,6 +69,25 @@ export interface TranslationDictionary {
   rejectBtn: string;
   automationPaused: string;
   copyright: string;
+  todaySchedule: string;
+  financialOverview: string;
+  spentThisMonth: string;
+  monthlyBudget: string;
+  remainingLabel: string;
+  medicationsTitle: string;
+  upcomingTrip: string;
+  viewAll: string;
+  manageLabel: string;
+  openCalendar: string;
+  moreTitle: string;
+  moreSubtitle: string;
+  activeModulesLabel: string;
+  inactiveModulesLabel: string;
+  enableModuleBtn: string;
+  platformToolsLabel: string;
+  tapToSpeak: string;
+  listeningNow: string;
+  tapToStop: string;
 }
 
 const EN: TranslationDictionary = {
@@ -78,17 +101,21 @@ const EN: TranslationDictionary = {
   greetingAfternoon: "Good afternoon",
   greetingEvening: "Good evening",
   greetingNight: "Good night",
-  actionCenter: "Smart Action Center",
+  phaseMorning: "Morning Briefing",
+  phaseAfternoon: "Afternoon Focus",
+  phaseEvening: "Evening Review",
+  phaseNight: "Night Safety & Wind-Down",
+  actionCenter: "Action Center",
   pendingActions: "Pending Actions",
   completedLabel: "Completed",
   selectedLabel: "Selected",
-  offlineBanner: "Offline mode — Local data active, changes queued for sync",
+  offlineBanner: "Offline mode — Local data active, changes queued",
   onlineBanner: "Connected & synced",
-  demoBadge: "DEMO DATA",
-  searchPlaceholder: "Search tasks, modules, family, finances, or ask...",
-  askAssistantPlaceholder: "Ask your assistant anything...",
-  startDemo: "Explore Demo Account (Nour)",
-  startFresh: "Create My Personal Space",
+  demoBadge: "DEMO",
+  searchPlaceholder: "Search tasks, categories, family, or finances...",
+  askAssistantPlaceholder: "Message or ask anything...",
+  startDemo: "Try Demo Profile (Nour)",
+  startFresh: "Create Personal Account",
   continueBtn: "Continue",
   skipBtn: "Skip & configure later",
   backBtn: "Back",
@@ -99,8 +126,27 @@ const EN: TranslationDictionary = {
   cancelBtn: "Cancel",
   approveBtn: "Approve",
   rejectBtn: "Reject",
-  automationPaused: "Automation Paused",
+  automationPaused: "Paused",
   copyright: "© 2026 WASSEL AI. All rights reserved.",
+  todaySchedule: "Today's Schedule",
+  financialOverview: "Budget & Spending",
+  spentThisMonth: "Spent this month",
+  monthlyBudget: "Monthly budget",
+  remainingLabel: "Remaining",
+  medicationsTitle: "Medications",
+  upcomingTrip: "Upcoming Trip",
+  viewAll: "View all",
+  manageLabel: "Manage",
+  openCalendar: "Open",
+  moreTitle: "All Categories & Tools",
+  moreSubtitle: "Every life area organized clearly in one place",
+  activeModulesLabel: "Enabled Categories",
+  inactiveModulesLabel: "Available to Enable",
+  enableModuleBtn: "Enable",
+  platformToolsLabel: "Account & System",
+  tapToSpeak: "Tap mic to speak",
+  listeningNow: "Listening...",
+  tapToStop: "Stop",
 };
 
 const FR: TranslationDictionary = {
@@ -108,38 +154,62 @@ const FR: TranslationDictionary = {
   navHome: "Accueil",
   navMessages: "Messages",
   navAssistant: "Assistant",
-  navCalendar: "Calendrier",
+  navCalendar: "Agenda",
   navMore: "Plus",
   greetingMorning: "Bonjour",
   greetingAfternoon: "Bon après-midi",
   greetingEvening: "Bonsoir",
   greetingNight: "Bonne nuit",
-  actionCenter: "Centre d'actions intelligent",
+  phaseMorning: "Briefing du matin",
+  phaseAfternoon: "Priorités de l'après-midi",
+  phaseEvening: "Bilan du soir",
+  phaseNight: "Sécurité maison & nuit",
+  actionCenter: "Actions du jour",
   pendingActions: "Actions en attente",
   completedLabel: "Terminé",
   selectedLabel: "Sélectionné",
-  offlineBanner: "Mode hors ligne — Données locales actives, synchronisation en attente",
+  offlineBanner: "Hors ligne — Données locales actives",
   onlineBanner: "Connecté et synchronisé",
-  demoBadge: "DONNÉES DÉMO",
-  searchPlaceholder: "Rechercher tâches, modules, famille, finances...",
-  askAssistantPlaceholder: "Demandez n'importe quoi à votre assistant...",
-  startDemo: "Explorer le compte démo (Nour)",
-  startFresh: "Créer mon espace personnel",
+  demoBadge: "DÉMO",
+  searchPlaceholder: "Rechercher une catégorie, tâche, dépense...",
+  askAssistantPlaceholder: "Écrivez ou parlez librement...",
+  startDemo: "Découvrir la Démo (Nour)",
+  startFresh: "Créer mon compte personnel",
   continueBtn: "Continuer",
-  skipBtn: "Passer et configurer plus tard",
+  skipBtn: "Configurer plus tard",
   backBtn: "Retour",
   finishBtn: "Lancer WASSEL AI",
   completeBtn: "Terminer",
   postponeBtn: "Reporter",
-  undoBtn: "Annuler l'action",
-  cancelBtn: "Annuler",
+  undoBtn: "Annuler",
+  cancelBtn: "Supprimer",
   approveBtn: "Approuver",
   rejectBtn: "Refuser",
-  automationPaused: "Automatisation en pause",
+  automationPaused: "En pause",
   copyright: "© 2026 WASSEL AI. All rights reserved.",
+  todaySchedule: "Rendez-vous du jour",
+  financialOverview: "Budget & Dépenses",
+  spentThisMonth: "Dépensé ce mois",
+  monthlyBudget: "Budget mensuel",
+  remainingLabel: "Reste disponible",
+  medicationsTitle: "Médicaments",
+  upcomingTrip: "Voyage prévu",
+  viewAll: "Tout voir",
+  manageLabel: "Gérer",
+  openCalendar: "Ouvrir",
+  moreTitle: "Catégories & Outils",
+  moreSubtitle: "Tous vos domaines organisés clairement",
+  activeModulesLabel: "Catégories actives",
+  inactiveModulesLabel: "Autres catégories disponibles",
+  enableModuleBtn: "Activer",
+  platformToolsLabel: "Compte & Système",
+  tapToSpeak: "Appuyez pour parler",
+  listeningNow: "Écoute en cours...",
+  tapToStop: "Arrêter",
 };
 
 const AR: TranslationDictionary = {
+  ...EN,
   slogan: "مساعد واحد. حياتك بأكملها.",
   navHome: "الرئيسية",
   navMessages: "الرسائل",
@@ -150,17 +220,21 @@ const AR: TranslationDictionary = {
   greetingAfternoon: "مساء الخير",
   greetingEvening: "مساء النور",
   greetingNight: "ليلة سعيدة",
-  actionCenter: "مركز الإجراءات الذكي",
+  phaseMorning: "ملخص الصباح",
+  phaseAfternoon: "مهام بعد الظهر",
+  phaseEvening: "مراجعة المساء",
+  phaseNight: "أمان المنزل والنوم",
+  actionCenter: "مركز الإجراءات",
   pendingActions: "الإجراءات المعلقة",
   completedLabel: "مكتمل",
   selectedLabel: "محدد",
-  offlineBanner: "وضع عدم الاتصال — البيانات المحلية نشطة وفي انتظار المزامنة",
+  offlineBanner: "وضع عدم الاتصال — البيانات المحلية نشطة",
   onlineBanner: "متصل ومتزامن",
-  demoBadge: "بيانات تجريبية",
-  searchPlaceholder: "ابحث عن المهام، الوحدات، العائلة، المالية...",
-  askAssistantPlaceholder: "اسأل مساعدك الشخصي عن أي شيء...",
-  startDemo: "استكشاف الحساب التجريبي (نور)",
-  startFresh: "إنشاء مساحتي الشخصية",
+  demoBadge: "تجريبي",
+  searchPlaceholder: "ابحث في الفئات، المهام، المالية...",
+  askAssistantPlaceholder: "اكتب أو تحدث مع مساعدك...",
+  startDemo: "تجربة الحساب التجريبي (نور)",
+  startFresh: "إنشاء حسابي الشخصي",
   continueBtn: "متابعة",
   skipBtn: "تخطي والإعداد لاحقاً",
   backBtn: "رجوع",
@@ -171,8 +245,26 @@ const AR: TranslationDictionary = {
   cancelBtn: "إلغاء",
   approveBtn: "موافقة",
   rejectBtn: "رفض",
-  automationPaused: "الأتمتة متوقفة مؤقتاً",
-  copyright: "© 2026 WASSEL AI. All rights reserved.",
+  automationPaused: "متوقف مؤقتاً",
+  todaySchedule: "مواعيد اليوم",
+  financialOverview: "الميزانية والمصاريف",
+  spentThisMonth: "المصاريف هذا الشهر",
+  monthlyBudget: "الميزانية الشهرية",
+  remainingLabel: "المتبقي",
+  medicationsTitle: "الأدوية",
+  upcomingTrip: "الرحلة القادمة",
+  viewAll: "عرض الكل",
+  manageLabel: "إدارة",
+  openCalendar: "فتح",
+  moreTitle: "جميع الفئات والأدوات",
+  moreSubtitle: "كل مجالات حياتك منظمة بوضوح",
+  activeModulesLabel: "الفئات المفعّلة",
+  inactiveModulesLabel: "فئات متاحة للتفعيل",
+  enableModuleBtn: "تفعيل",
+  platformToolsLabel: "الحساب والنظام",
+  tapToSpeak: "اضغط للتحدث",
+  listeningNow: "جاري الاستماع...",
+  tapToStop: "إيقاف",
 };
 
 const ARY_LATN: TranslationDictionary = {
@@ -189,7 +281,9 @@ const ARY_LATN: TranslationDictionary = {
   greetingNight: "Tisbah ala khir",
   completedLabel: "Kmelt",
   selectedLabel: "Mkhtar",
-  askAssistantPlaceholder: "Sewel l-mossaïd dyalek 3la ay haja...",
+  askAssistantPlaceholder: "Kteb ola hder m3a l-mossaïd...",
+  tapToSpeak: "Wrek bash thder",
+  listeningNow: "Kansme3 lik...",
 };
 
 const ARY_ARAB: TranslationDictionary = {
@@ -210,13 +304,13 @@ const ES: TranslationDictionary = {
   navHome: "Inicio",
   navMessages: "Mensajes",
   navAssistant: "Asistente",
-  navCalendar: "Calendario",
+  navCalendar: "Agenda",
   navMore: "Más",
   greetingMorning: "Buenos días",
   greetingAfternoon: "Buenas tardes",
   greetingEvening: "Buenas tardes",
   greetingNight: "Buenas noches",
-  actionCenter: "Centro de acciones inteligente",
+  actionCenter: "Centro de acciones",
   completedLabel: "Completado",
   selectedLabel: "Seleccionado",
   continueBtn: "Continuar",
@@ -224,6 +318,10 @@ const ES: TranslationDictionary = {
   completeBtn: "Completar",
   postponeBtn: "Posponer",
   undoBtn: "Deshacer",
+  moreTitle: "Categorías y Herramientas",
+  moreSubtitle: "Cada área de tu vida organizada con claridad",
+  tapToSpeak: "Toca para hablar",
+  listeningNow: "Escuchando...",
 };
 
 const DICTIONARIES: Partial<Record<LanguageCode, TranslationDictionary>> = {

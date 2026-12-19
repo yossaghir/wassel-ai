@@ -29,6 +29,7 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
     subScreen,
     setSubScreen,
     triggerSyncNow,
+    triggerVoiceCapture,
   } = useWassel();
 
   if (!workspace) return null;
@@ -49,34 +50,34 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-[460px] flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-2xl md:border-x md:border-[var(--border-default)]">
-      {/* Top Header */}
-      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--bg-primary)]/95 px-4 py-2.5 backdrop-blur safe-top">
+      {/* Top App Bar */}
+      <header className="sticky top-0 z-30 border-b border-[var(--border-default)] bg-[var(--bg-primary)]/95 px-4 py-3 backdrop-blur safe-top">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-2.5 min-w-0">
             {subScreen ? (
               <button
                 type="button"
                 onClick={() => setSubScreen(null)}
-                aria-label="Back"
+                aria-label={dict.backBtn}
                 className="touch-target flex items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--bg-card)] px-2.5"
               >
                 <ArrowLeft className="h-5 w-5" aria-hidden="true" />
               </button>
             ) : (
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#103C32] border border-[#48E5B4]/50">
-                <span className="text-sm font-black text-[#48E5B4]">W</span>
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#103C32] border border-[#48E5B4]/40">
+                <span className="text-base font-extrabold tracking-tight text-[#48E5B4]">W</span>
               </div>
             )}
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5">
-                <span className="truncate text-sm font-bold tracking-tight">WASSEL AI</span>
+              <div className="flex items-center gap-2">
+                <span className="text-base font-bold tracking-tight">WASSEL</span>
                 {workspace.user.isDemo && (
-                  <span className="rounded-full bg-[#FBBF24]/20 px-2 py-0.5 text-[10px] font-bold text-[#FBBF24]">
+                  <span className="rounded-md bg-[#FBBF24]/15 px-2 py-0.5 text-[11px] font-bold text-[#FBBF24]">
                     {dict.demoBadge}
                   </span>
                 )}
               </div>
-              <p className="truncate text-[11px] text-[var(--text-secondary)]">
+              <p className="truncate text-xs text-[var(--text-secondary)]">
                 {workspace.assistant.name} • {workspace.user.city}
               </p>
             </div>
@@ -86,7 +87,7 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setSubScreen("search")}
-              aria-label="Global search"
+              aria-label="Search"
               className="touch-target flex items-center justify-center rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
             >
               <Search className="h-5 w-5" aria-hidden="true" />
@@ -95,12 +96,12 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setSubScreen("action-center")}
-              aria-label={`Smart Action Center (${pendingCount} pending)`}
+              aria-label={`${dict.actionCenter} (${pendingCount})`}
               className="touch-target relative flex items-center justify-center rounded-xl text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]"
             >
               <Bell className="h-5 w-5" aria-hidden="true" />
               {pendingCount > 0 && (
-                <span className="absolute right-2 top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#48E5B4] px-1 text-[10px] font-bold text-[#090F14]">
+                <span className="absolute right-2 top-2 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#48E5B4] px-1 text-[10px] font-bold text-[#090F14] tabular-nums">
                   {pendingCount}
                 </span>
               )}
@@ -119,9 +120,9 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
 
         {/* Status Bar: Offline / Sync / Automation Paused */}
         {(!isOnline || queuedCount > 0 || workspace.preferences.automationPaused) && (
-          <div className="mt-2 flex flex-wrap items-center gap-2">
+          <div className="mt-2.5 flex flex-wrap items-center gap-2">
             {!isOnline && (
-              <span className="inline-flex items-center gap-1.5 rounded-xl border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-1 text-[11px] font-medium text-[#FBBF24]">
+              <span className="inline-flex items-center gap-1.5 rounded-lg border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-1 text-xs font-medium text-[#FBBF24]">
                 <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
                 {dict.offlineBanner}
               </span>
@@ -130,14 +131,14 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={triggerSyncNow}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#48E5B4]/40 bg-[#103C32] px-2.5 py-1 text-[11px] font-medium text-[#48E5B4]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#48E5B4]/40 bg-[#103C32] px-2.5 py-1 text-xs font-medium text-[#48E5B4]"
               >
-                <RefreshCw className="h-3 w-3" aria-hidden="true" />
-                Sync {queuedCount} queued change(s)
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                Sync {queuedCount}
               </button>
             )}
             {workspace.preferences.automationPaused && (
-              <span className="inline-flex items-center gap-1 rounded-xl border border-[#EF4444]/40 bg-[#EF4444]/10 px-2.5 py-1 text-[11px] font-medium text-[#EF4444]">
+              <span className="inline-flex items-center gap-1 rounded-lg border border-[#EF4444]/40 bg-[#EF4444]/10 px-2.5 py-1 text-xs font-medium text-[#EF4444]">
                 <PauseCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 {dict.automationPaused}
               </span>
@@ -165,19 +166,17 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
                 <div key={item.id} className="flex flex-col items-center">
                   <button
                     type="button"
-                    aria-label={`${item.label} (${workspace.assistant.name})`}
+                    aria-label={`${item.label} — ${dict.tapToSpeak}`}
                     aria-current={isSelected ? "page" : undefined}
-                    onClick={() => setActiveTab("assistant")}
-                    className={`-mt-6 flex h-14 w-14 items-center justify-center rounded-full border-4 border-[var(--bg-primary)] shadow-lg transition-transform active:scale-95 ${
-                      isSelected
-                        ? "bg-[#48E5B4] text-[#090F14] ring-2 ring-[#48E5B4]/60"
-                        : "bg-[#48E5B4] text-[#090F14]"
+                    onClick={triggerVoiceCapture}
+                    className={`-mt-6 flex h-14 w-14 items-center justify-center rounded-full border-4 border-[var(--bg-primary)] bg-[#48E5B4] text-[#090F14] shadow-lg transition-transform active:scale-95 ${
+                      isSelected ? "ring-2 ring-[#48E5B4]/60" : ""
                     }`}
                   >
                     <Icon className="h-6 w-6 stroke-[2.4]" aria-hidden="true" />
                   </button>
                   <span
-                    className={`mt-1 text-[11px] font-semibold ${
+                    className={`mt-1 text-xs font-semibold ${
                       isSelected ? "text-[#48E5B4]" : "text-[var(--text-secondary)]"
                     }`}
                   >
@@ -200,9 +199,7 @@ export function MobileShell({ children }: { children: React.ReactNode }) {
                 }`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
-                <span className="mt-1 text-[11px] font-medium truncate max-w-full px-1">
-                  {item.label}
-                </span>
+                <span className="mt-1 text-xs font-medium">{item.label}</span>
               </button>
             );
           })}

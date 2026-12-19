@@ -15,7 +15,7 @@ import {
   ArrowDown,
   EyeOff,
   Eye,
-  Sparkles,
+  Compass,
   CheckCircle2,
   ShieldAlert,
 } from "lucide-react";
@@ -53,8 +53,18 @@ export function HomeDashboard() {
   const [customizing, setCustomizing] = useState(false);
 
   if (!workspace) return null;
-  const { user, preferences, assistant, tasks, calendarEvents, transactions, budgets, accounts, medications, trips } =
-    workspace;
+  const {
+    user,
+    preferences,
+    assistant,
+    tasks,
+    calendarEvents,
+    transactions,
+    budgets,
+    accounts,
+    medications,
+    trips,
+  } = workspace;
 
   const dict = t(preferences.language);
   const hour = new Date().getHours();
@@ -67,6 +77,15 @@ export function HomeDashboard() {
       : phase === "evening"
       ? dict.greetingEvening
       : dict.greetingNight;
+
+  const phaseTitle =
+    phase === "morning"
+      ? dict.phaseMorning
+      : phase === "afternoon"
+      ? dict.phaseAfternoon
+      : phase === "evening"
+      ? dict.phaseEvening
+      : dict.phaseNight;
 
   const PhaseIcon =
     phase === "morning"
@@ -113,25 +132,6 @@ export function HomeDashboard() {
     await updatePreferences({ hiddenCards: nextHidden });
   };
 
-  const phaseFocusBanner: Record<typeof phase, { title: string; items: string[] }> = {
-    morning: {
-      title: "Morning Briefing",
-      items: ["Weather & clothing check", "Today's agenda", "Medications & priorities"],
-    },
-    afternoon: {
-      title: "Afternoon Focus",
-      items: ["Remaining actions", "Hydration & lunch break", "Daily expenses"],
-    },
-    evening: {
-      title: "Evening Review",
-      items: ["Family commitments", "Daily financial summary", "Tomorrow's prep & reading"],
-    },
-    night: {
-      title: "Night Safety & Wind-Down",
-      items: ["Home safety checklist (gas, doors, windows)", "Phone charging & sleep prep"],
-    },
-  };
-
   const renderCard = (cardId: string) => {
     if (hiddenSet.has(cardId)) return null;
 
@@ -143,12 +143,12 @@ export function HomeDashboard() {
               <div>
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#48E5B4]">
                   <PhaseIcon className="h-4 w-4" aria-hidden="true" />
-                  <span>{phaseFocusBanner[phase].title}</span>
+                  <span>{phaseTitle}</span>
                 </div>
-                <h1 className="mt-1 text-xl font-bold text-[var(--text-primary)]">
+                <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                   {greetingText}, {displayName}
                 </h1>
-                <p className="text-xs text-[var(--text-secondary)]">
+                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
                   {new Date().toLocaleDateString(preferences.language, {
                     weekday: "long",
                     year: "numeric",
@@ -160,21 +160,11 @@ export function HomeDashboard() {
               <button
                 type="button"
                 onClick={() => setCustomizing((c) => !c)}
-                aria-label="Customize dashboard cards"
-                className="touch-target flex items-center justify-center rounded-xl border border-[#48E5B4]/40 bg-[var(--bg-primary)]/50 px-2.5 text-xs font-medium text-[#48E5B4]"
+                aria-label="Customize cards"
+                className="touch-target flex items-center justify-center rounded-xl border border-[#48E5B4]/40 bg-[var(--bg-primary)]/60 px-2.5 text-[#48E5B4]"
               >
                 <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
               </button>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {phaseFocusBanner[phase].items.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full bg-[var(--bg-primary)]/60 px-2.5 py-1 text-[11px] text-[var(--text-secondary)]"
-                >
-                  {tag}
-                </span>
-              ))}
             </div>
           </EmeraldCard>
         );
@@ -183,22 +173,22 @@ export function HomeDashboard() {
         if (!enabledModuleSet.has("weather_safety")) return null;
         return (
           <EmeraldCard key={cardId}>
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
-                  Weather • {weather.city}
+                  {weather.city}
                 </p>
-                <p className="mt-1 text-2xl font-bold">{weather.temperatureC}°C</p>
-                <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                <p className="mt-0.5 text-2xl font-bold tabular-nums">{weather.temperatureC}°C</p>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                   {weather.clothingAdvice}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSubScreen("weather")}
-                className="touch-target rounded-xl border border-[var(--border-default)] px-3 text-xs font-medium text-[#48E5B4]"
+                className="touch-target shrink-0 rounded-xl border border-[var(--border-default)] bg-[var(--bg-primary)]/50 px-3.5 text-xs font-semibold text-[#48E5B4]"
               >
-                Forecast
+                Details
               </button>
             </div>
             <TrustBadge trust={weather.trust} />
@@ -208,17 +198,15 @@ export function HomeDashboard() {
       case "context":
         if (contextRecommendations.length === 0) return null;
         return (
-          <section key={cardId} aria-label="Assistant recommendations" className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#48E5B4]">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                {assistant.name}&apos;s Proactive Context
-              </h2>
-            </div>
+          <section key={cardId} aria-label="Suggestions" className="space-y-2.5">
+            <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#48E5B4]">
+              <Compass className="h-4 w-4" aria-hidden="true" />
+              Smart Context
+            </h2>
             {contextRecommendations.slice(0, 3).map((rec) => (
               <EmeraldCard key={rec.id} className="space-y-1.5">
                 <p className="text-sm font-semibold">{rec.title}</p>
-                <p className="text-xs text-[var(--text-secondary)]">{rec.why}</p>
+                <p className="text-xs leading-relaxed text-[var(--text-secondary)]">{rec.why}</p>
               </EmeraldCard>
             ))}
           </section>
@@ -229,19 +217,19 @@ export function HomeDashboard() {
         return (
           <section key={cardId} aria-label={dict.actionCenter} className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-bold text-[var(--text-primary)]">{dict.actionCenter}</h2>
+              <h2 className="text-base font-bold text-[var(--text-primary)]">{dict.actionCenter}</h2>
               <button
                 type="button"
                 onClick={() => setSubScreen("action-center")}
                 className="text-xs font-semibold text-[#48E5B4]"
               >
-                View all ({tasks.length})
+                {dict.viewAll} ({tasks.length})
               </button>
             </div>
             {visibleTasks.length === 0 ? (
               <EmeraldCard>
-                <p className="text-xs text-[var(--text-secondary)]">
-                  No pending actions yet. Tap the emerald mic or open Tasks to add one.
+                <p className="text-sm text-[var(--text-secondary)]">
+                  No tasks yet. Tap the microphone below or open Actions to add one.
                 </p>
               </EmeraldCard>
             ) : (
@@ -258,7 +246,7 @@ export function HomeDashboard() {
                     subtitle={`${task.category}${task.dueTime ? ` • ${task.dueTime}` : ""}${
                       task.relatedPersonOrPet ? ` • ${task.relatedPersonOrPet}` : ""
                     }`}
-                    stateLabel={isDone ? dict.completedLabel : task.status.replace("_", " ")}
+                    stateLabel={isDone ? dict.completedLabel : undefined}
                   />
                 );
               })
@@ -268,18 +256,18 @@ export function HomeDashboard() {
 
       case "schedule":
         return (
-          <EmeraldCard key={cardId} className="space-y-2.5">
+          <EmeraldCard key={cardId} className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-sm font-bold">
+              <h2 className="flex items-center gap-2 text-base font-bold">
                 <CalendarClock className="h-4 w-4 text-[#48E5B4]" aria-hidden="true" />
-                Today&apos;s Appointments
+                {dict.todaySchedule}
               </h2>
               <button
                 type="button"
                 onClick={() => setActiveTab("calendar")}
                 className="text-xs font-semibold text-[#48E5B4]"
               >
-                Calendar
+                {dict.openCalendar}
               </button>
             </div>
             {todayEvents.length === 0 ? (
@@ -289,10 +277,10 @@ export function HomeDashboard() {
                 {todayEvents.map((evt) => (
                   <li
                     key={evt.id}
-                    className="flex items-center justify-between rounded-xl border border-[var(--border-default)] bg-[var(--bg-primary)]/50 px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-primary)]/50 px-3.5 py-2.5 text-sm"
                   >
                     <span className="font-medium">{evt.title}</span>
-                    <span className="text-[var(--text-secondary)]">
+                    <span className="shrink-0 text-xs font-semibold text-[#48E5B4] tabular-nums">
                       {evt.startAt.slice(11, 16)}
                     </span>
                   </li>
@@ -305,45 +293,45 @@ export function HomeDashboard() {
       case "finance":
         if (!enabledModuleSet.has("personal_finance")) return null;
         return (
-          <EmeraldCard key={cardId} className="space-y-2.5">
+          <EmeraldCard key={cardId} className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-sm font-bold">
+              <h2 className="flex items-center gap-2 text-base font-bold">
                 <Wallet className="h-4 w-4 text-[#48E5B4]" aria-hidden="true" />
-                Financial Overview
+                {dict.financialOverview}
               </h2>
               <button
                 type="button"
                 onClick={() => setSubScreen("finances")}
                 className="text-xs font-semibold text-[#48E5B4]"
               >
-                Manage
+                {dict.manageLabel}
               </button>
             </div>
-            <div className="grid grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-2 gap-3">
               <div className="rounded-xl bg-[var(--bg-primary)]/60 p-3">
-                <p className="text-[var(--text-secondary)]">Spent this month</p>
-                <p className="mt-1 text-base font-bold text-[var(--text-primary)]">
+                <p className="text-xs text-[var(--text-secondary)]">{dict.spentThisMonth}</p>
+                <p className="mt-1 text-lg font-bold tabular-nums text-[var(--text-primary)]">
                   {formatMoney(finance.totalExpenses, user.currency)}
                 </p>
               </div>
               <div className="rounded-xl bg-[var(--bg-primary)]/60 p-3">
-                <p className="text-[var(--text-secondary)]">Monthly budget</p>
-                <p className="mt-1 text-base font-bold text-[#48E5B4]">
+                <p className="text-xs text-[var(--text-secondary)]">{dict.monthlyBudget}</p>
+                <p className="mt-1 text-lg font-bold tabular-nums text-[#48E5B4]">
                   {formatMoney(finance.monthlyBudgetLimit, user.currency)}
                 </p>
               </div>
             </div>
             {finance.monthlyBudgetLimit > 0 && (
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--bg-primary)]">
                   <div
                     className="h-full rounded-full bg-[#48E5B4]"
                     style={{ width: `${finance.budgetUtilizationPercent}%` }}
                   />
                 </div>
-                <p className="text-[11px] text-[var(--text-secondary)]">
-                  Remaining: {formatMoney(finance.remainingBudget, user.currency)} (
-                  {finance.budgetUtilizationPercent}% used)
+                <p className="text-xs text-[var(--text-secondary)] tabular-nums">
+                  {dict.remainingLabel}: {formatMoney(finance.remainingBudget, user.currency)} (
+                  {finance.budgetUtilizationPercent}%)
                 </p>
               </div>
             )}
@@ -353,18 +341,18 @@ export function HomeDashboard() {
       case "medications":
         if (!enabledModuleSet.has("health_prevention") || medications.length === 0) return null;
         return (
-          <EmeraldCard key={cardId} className="space-y-2.5">
+          <EmeraldCard key={cardId} className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-sm font-bold">
+              <h2 className="flex items-center gap-2 text-base font-bold">
                 <Pill className="h-4 w-4 text-[#48E5B4]" aria-hidden="true" />
-                Medication Reminders
+                {dict.medicationsTitle}
               </h2>
               <button
                 type="button"
                 onClick={() => setSubScreen("medications")}
                 className="text-xs font-semibold text-[#48E5B4]"
               >
-                Open Health
+                {dict.manageLabel}
               </button>
             </div>
             {medications.map((med) => (
@@ -373,8 +361,8 @@ export function HomeDashboard() {
                 className="flex items-center justify-between gap-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-primary)]/50 p-3"
               >
                 <div>
-                  <p className="text-xs font-semibold">{med.name}</p>
-                  <p className="text-[11px] text-[var(--text-secondary)]">
+                  <p className="text-sm font-semibold">{med.name}</p>
+                  <p className="text-xs text-[var(--text-secondary)]">
                     {med.dosage} • {med.scheduleTimes.join(", ")} • Stock: {med.stockUnits}
                   </p>
                 </div>
@@ -384,7 +372,7 @@ export function HomeDashboard() {
                   onClick={() => confirmMedicationDose(med.id)}
                 >
                   <CheckCircle2 className="h-3.5 w-3.5 text-[#48E5B4]" aria-hidden="true" />
-                  Confirm
+                  OK
                 </PrimaryButton>
               </div>
             ))}
@@ -396,24 +384,24 @@ export function HomeDashboard() {
         return (
           <EmeraldCard key={cardId} className="space-y-2">
             <div className="flex items-center justify-between">
-              <h2 className="flex items-center gap-2 text-sm font-bold">
+              <h2 className="flex items-center gap-2 text-base font-bold">
                 <Plane className="h-4 w-4 text-[#48E5B4]" aria-hidden="true" />
-                Upcoming Trip
+                {dict.upcomingTrip}
               </h2>
               <button
                 type="button"
                 onClick={() => setSubScreen("travel")}
                 className="text-xs font-semibold text-[#48E5B4]"
               >
-                Prepare
+                {dict.openCalendar}
               </button>
             </div>
-            <p className="text-xs font-semibold">
+            <p className="text-sm font-semibold">
               {trips[0].origin} → {trips[0].destination} ({trips[0].startDate})
             </p>
-            <p className="text-[11px] text-[var(--text-secondary)]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Checklist: {trips[0].checklist.filter((c) => c.done).length}/
-              {trips[0].checklist.length} ready
+              {trips[0].checklist.length}
             </p>
           </EmeraldCard>
         );
@@ -485,15 +473,14 @@ export function HomeDashboard() {
         </EmeraldCard>
       )}
 
-      {/* Night-specific home safety shortcut */}
       {phase === "night" && enabledModuleSet.has("home_everyday") && (
         <EmeraldCard className="flex items-center justify-between border-[#FBBF24]/40">
           <div className="flex items-center gap-2.5">
             <ShieldAlert className="h-5 w-5 text-[#FBBF24]" aria-hidden="true" />
             <div>
-              <p className="text-xs font-semibold">Evening Home Safety Check</p>
-              <p className="text-[11px] text-[var(--text-secondary)]">
-                Verify gas, doors, windows & appliances manually.
+              <p className="text-sm font-semibold">Home Safety Check</p>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Verify gas, doors & windows.
               </p>
             </div>
           </div>
@@ -509,7 +496,7 @@ export function HomeDashboard() {
 
       {preferences.cardOrder.map((cardId) => renderCard(cardId))}
 
-      <footer className="pt-2 text-center text-[11px] text-[var(--text-secondary)]">
+      <footer className="pt-2 text-center text-xs text-[var(--text-secondary)]">
         {dict.copyright}
       </footer>
     </div>

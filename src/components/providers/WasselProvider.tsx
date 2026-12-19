@@ -102,6 +102,8 @@ interface WasselContextValue {
   setSubScreen: (screen: SubScreen) => void;
   liveAnnouncement: string;
   announce: (text: string) => void;
+  voiceTriggerNonce: number;
+  triggerVoiceCapture: () => void;
   enabledModuleSet: Set<ModuleDomainId>;
   contextRecommendations: ContextRecommendation[];
 
@@ -179,6 +181,7 @@ export function WasselProvider({ children }: { children: React.ReactNode }) {
   const [activeTab, setActiveTabState] = useState<PrimaryTab>("home");
   const [subScreen, setSubScreen] = useState<SubScreen>(null);
   const [liveAnnouncement, setLiveAnnouncement] = useState("");
+  const [voiceTriggerNonce, setVoiceTriggerNonce] = useState(0);
 
   const announce = useCallback((text: string) => {
     setLiveAnnouncement(text);
@@ -187,6 +190,12 @@ export function WasselProvider({ children }: { children: React.ReactNode }) {
   const setActiveTab = useCallback((tab: PrimaryTab) => {
     setActiveTabState(tab);
     setSubScreen(null);
+  }, []);
+
+  const triggerVoiceCapture = useCallback(() => {
+    setActiveTabState("assistant");
+    setSubScreen(null);
+    setVoiceTriggerNonce((n) => n + 1);
   }, []);
 
   const refreshQueue = useCallback(async (userId: string) => {
@@ -1252,6 +1261,8 @@ export function WasselProvider({ children }: { children: React.ReactNode }) {
     setSubScreen,
     liveAnnouncement,
     announce,
+    voiceTriggerNonce,
+    triggerVoiceCapture,
     enabledModuleSet,
     contextRecommendations,
     startDemoMode,

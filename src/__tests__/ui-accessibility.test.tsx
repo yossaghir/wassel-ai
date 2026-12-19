@@ -4,6 +4,7 @@ import { render, screen } from "@testing-library/react";
 import { EmeraldSelectableRow } from "@/components/ui/EmeraldPrimitives";
 import { WelcomeScreen } from "@/components/onboarding/WelcomeScreen";
 import { WasselProvider } from "@/components/providers/WasselProvider";
+import { MODULE_CATEGORIES_ORDER, MODULE_REGISTRY, getLocalizedModule } from "@/lib/modules/registry";
 
 describe("UI Accessibility & Official Design Rules", () => {
   it("renders selected rows with green checkmark and NEVER uses strikethrough", () => {
@@ -35,5 +36,17 @@ describe("UI Accessibility & Official Design Rules", () => {
     expect(screen.getByText("ONE ASSISTANT. YOUR ENTIRE LIFE.")).toBeInTheDocument();
     expect(screen.getByText("© 2026 WASSEL AI. All rights reserved.")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/Made in Morocco|Born in Morocco/i);
+  });
+
+  it("localizes every module and category cleanly in English and French", () => {
+    expect(MODULE_CATEGORIES_ORDER).toHaveLength(6);
+    for (const mod of MODULE_REGISTRY) {
+      const en = getLocalizedModule(mod, "en");
+      const fr = getLocalizedModule(mod, "fr");
+      expect(en.name.length).toBeGreaterThan(2);
+      expect(fr.name.length).toBeGreaterThan(2);
+      expect(en.category.length).toBeGreaterThan(2);
+      expect(fr.category.length).toBeGreaterThan(2);
+    }
   });
 });
